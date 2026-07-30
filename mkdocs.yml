@@ -1,0 +1,34 @@
+INHERIT: mkdocs.common.yml
+site_name: ITS Ontology - METR
+site_description: An site explaining concepts specifically related to the management
+  of electronic traffic regulations (METR), such as the catalogues of supported areas,
+  regulation types, etc.
+repo_url: https://github.com/ISO-TC204/ontology-its-metr
+site_url: https://isotc204.org/ontology-its-metr
+nav:
+- TC204 on ISO.org: https://www.iso.org/committee/54706.html
+- TC 204 Home: https://isotc204.org/
+- RITSO Home: https://isotc204.org/ritso/
+- ITS Ontology - METR:
+  - Home: index.md
+  - Catalogue Pattern:
+    - Catalogue Pattern Overview: classes/CataloguePattern.md
+    - Classes:
+      - Metr Catalogue: classes/MetrCatalogue.md
+      - Metr Defined Area: classes/MetrDefinedArea.md
+      - Metr Supported Regulation Category: classes/MetrSupportedRegulationCategory.md
+    - Properties:
+      - applicableVehicleType: properties/applicableVehicleType.md
+      - availableRegulationCategory: properties/availableRegulationCategory.md
+      - cyberLocation: properties/cyberLocation.md
+      - subjectArea: properties/subjectArea.md
+      - supportedEmergentRegulation: properties/supportedEmergentRegulation.md
+      - supportedPreAnnouncedRegulation: properties/supportedPreAnnouncedRegulation.md
+      - usesRegulationCodeList: properties/usesRegulationCodeList.md
+  - Core Pattern:
+    - Core Pattern Overview: classes/CorePattern.md
+    - Classes:
+      - Metr Thing: classes/MetrThing.md
+    - Properties:
+      - MetrDataProperty: properties/MetrDataProperty.md
+      - MetrObjectProperty: properties/MetrObjectProperty.md
