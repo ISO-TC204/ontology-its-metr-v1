@@ -17,7 +17,7 @@
     skos:definition "Core abstractions for concepts used for the management of electronic traffic regulations (METR)."@en ;
     dcterms:creator "Kenneth Vaughn" ;
     dcterms:created "Draft" ;
-    dcterms:modified "2026-07-28"^^xsd:date ;
+    dcterms:modified "2026-07-30"^^xsd:date ;
     dcterms:license "http://creativecommons.org/licenses/by/4.0/" ;
     its-core:draft "true" ;
     owl:versionInfo "0.0.1-alpha.1" ;

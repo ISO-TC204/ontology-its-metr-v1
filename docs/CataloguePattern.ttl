@@ -28,9 +28,9 @@ PREFIX its-location: <https://w3id.org/itsdata/location/v1/>
     #Provenance metadata
     dcterms:creator                "Kenneth Vaughn";
     dcterms:created                "2026-07-22"^^xsd:date;
-    dcterms:modified               "2026-07-22"^^xsd:date;
-    owl:versionInfo                "0.0.1";
-    owl:versionIRI                 :r0.1;
+    dcterms:modified               "2026-07-30"^^xsd:date ;
+    owl:versionInfo                "0.0.1-alpha.1" ;
+    owl:versionIRI                 <https://w3id.org/itsdata/metr/v1/0.0.1-alpha.1> ;
     
     # Imports
     owl:imports                   :CorePattern .

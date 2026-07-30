@@ -16,11 +16,11 @@ PREFIX vann: <http://purl.org/vocab/vann/>
     skos:definition "SHACL shapes for core METR abstractions."@en ;
     its-core:draft "true" ;
     dcterms:created "Draft" ;
-    dcterms:modified "2026-07-28"^^xsd:date ;
+    dcterms:modified "2026-07-30"^^xsd:date ;
     vann:preferredNamespaceUri     "https://w3id.org/itsdata/metr/v1/";
     vann:preferredNamespacePrefix  "its-metr";
     owl:versionInfo "0.0.1-alpha.1" ;
-    owl:versionIRI :v0.0.1 ;
+    owl:versionIRI <https://w3id.org/itsdata/metr/v1/0.0.1-alpha.1> ;
     owl:imports its-core:CoreSHACL .
 
 #################################################################
