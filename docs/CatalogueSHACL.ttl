@@ -19,45 +19,52 @@ PREFIX its-communications: <https://w3id.org/itsdata/communications/v1/>
 :CatalogueSHACL a owl:Ontology ;
     dcterms:title "SHACL constraints for the METR catalogue pattern"@en ;
     skos:definition "Validation shapes for METR catalogue concepts."@en ;
-    owl:imports its-core:CoreSHACL ;
+    its-core:draft "true" ;
+    dcterms:created "2026-07-22"^^xsd:date ;
+    dcterms:modified "2026-07-30"^^xsd:date ;
     vann:preferredNamespacePrefix "its-metr" ;
-    vann:preferredNamespaceUri    "https://w3id.org/itsdata/metr/v1/" .
+    vann:preferredNamespaceUri    "https://w3id.org/itsdata/metr/v1/" ;
+    owl:versionInfo "0.0.1-alpha.1" ;
+    owl:versionIRI <https://w3id.org/itsdata/metr/v1/0.0.1-alpha.1> ;
+    owl:imports its-core:CoreSHACL .
 
 :CatalogueShape a sh:NodeShape ;
     sh:targetClass :Catalogue ;
     sh:property [
         sh:path :subjectArea ;
         sh:node its-core:MinOneShape ;
-        sh:class :DefinedArea ;
+        sh:class :MetrCoveredArea ;
     ] ;
     sh:property [
-        sh:path :usesRegulationCodeList ;
+        sh:path :usesRegulationCategoryCodeList ;
         sh:node its-core:MinOneShape ;
-        sh:class its-regulation:RegulationCodeList ;
+        sh:class its-regulation:RegulationCategoryCodeList ;
     ] .
 
-:DefinedAreaShape a sh:NodeShape ;
-    sh:targetClass :DefinedArea ;
+:MetrCoveredAreaShape a sh:NodeShape ;
+    sh:targetClass :MetrCoveredArea ;
     sh:property [
-        sh:path :supportedPreAnnouncedRegulation ;
-        sh:class :SupportedRegulationCategory ;
+        sh:path :supportedPreAnnouncedRegulationCategory ;
+        sh:node its-core:UnlimitedShape ;
+        sh:class :MetrSupportedRegulationCategory ;
     ] ;
     sh:property [
-        sh:path :supportedEmergentRegulation ;
-        sh:class :SupportedRegulationCategory ;
+        sh:path :supportedEmergentRegulationCategory ;
+        sh:node its-core:UnlimitedShape ;
+        sh:class :MetrSupportedRegulationCategory ;
     ] .
 
-:SupportedRegulationCategoryShape a sh:NodeShape ;
-    sh:targetClass :SupportedRegulationCategory ;
+:MetrSupportedRegulationCategoryShape a sh:NodeShape ;
+    sh:targetClass :MetrSupportedRegulationCategory ;
     sh:property [
-        sh:path :supportedRegulationCategory ;
+        sh:path :availableRegulationCategory ;
         sh:node its-core:MinOneShape ;
-        sh:class its-regulation:RegulationCode ;
+        sh:class its-regulation:RegulationCategoryCode ;
     ] ;
     sh:property [
         sh:path :supportedVehicleCategory ;
         sh:node its-core:MinOneShape ;
-        sh:class its-vehicle:VehicleCategoryCode ;
+        sh:class its-vehicle:VehicleTypeCode ;
     ] ;
     sh:property [
         sh:path :cyberLocation ;

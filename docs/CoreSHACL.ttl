@@ -15,7 +15,7 @@ PREFIX vann: <http://purl.org/vocab/vann/>
     dcterms:title "SHACL rules for ITS METR Core"@en ;
     skos:definition "SHACL shapes for core METR abstractions."@en ;
     its-core:draft "true" ;
-    dcterms:created "Draft" ;
+    dcterms:created "2026-07-22"^^xsd:date ;
     dcterms:modified "2026-07-30"^^xsd:date ;
     vann:preferredNamespaceUri     "https://w3id.org/itsdata/metr/v1/";
     vann:preferredNamespacePrefix  "its-metr";

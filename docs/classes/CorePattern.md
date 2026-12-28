@@ -11,6 +11,7 @@ This pattern imports the following files:
 This pattern consists of the following classes:
 
 - [Metr Thing](MetrThing.md)
+
 This module defines the following properties:
 
 - [MetrDataProperty](../properties/MetrDataProperty.md)

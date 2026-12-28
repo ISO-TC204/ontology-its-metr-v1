@@ -1,6 +1,10 @@
+![Draft for review only](https://isotc204.org/assets/img/draft_for_review.svg)
+
 # MetrThing
 
 Parent class for domain concepts related to the management of electronic traffic regulations (METR).
+
+**IRI**: `https://w3id.org/itsdata/metr/v1/MetrThing`
 
 
 ## Diagram
@@ -42,7 +46,13 @@ Parent class for domain concepts related to the management of electronic traffic
 
 | Class | Description |
 |-------|-------------|
-| [Metr Catalogue](MetrCatalogue.md) | The METR catalogue is used to document the categories of rules that are currently available for identified areas. |
-| [Metr Defined Area](MetrDefinedArea.md) | A geographic area that is covered by the catalogue. |
+| [Catalogue](Catalogue.md) | The METR catalogue is used to document the categories of rules that are currently available for identified areas. |
+| [Metr Covered Area](MetrCoveredArea.md) | A geographic area that is covered by the catalogue. |
 | [Metr Supported Regulation Category](MetrSupportedRegulationCategory.md) | One or more regulation categories for which all known regulations of the regulation category are available for the identified area and for the identified vehicle classes. |
+
+## Other annotations
+
+| Property | Value |
+|----------|-------|
+| ReqView ID | its-metr-1 |
 

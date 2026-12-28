@@ -1,0 +1,28 @@
+// Diagram for Catalogue
+digraph {
+	graph [overlap=false rankdir=TB splines=true]
+	node [fontname=Arial fontsize=12 margin=0 shape=none]
+	edge [fontname=Arial fontsize=11]
+	{
+		rank=source
+		MetrThing [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">MetrThing</TD></TR></TABLE>> URL="../MetrThing" margin=0]
+	}
+	Catalogue [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">Catalogue</TD></TR></TABLE>> URL="../Catalogue" margin=0]
+	{
+		rank=max
+	}
+	subgraph cluster_associated {
+		label="" style=invis
+		Invis [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD></TD></TR></TABLE>> margin=0 style=invis]
+		"its-regulation_RegulationCategoryCodeList" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">its-regulation:RegulationCategoryCodeList</TD></TR></TABLE>> URL="https://w3id.org/itsdata/regulation/v1/RegulationCategoryCodeList" margin=0]
+		MetrCoveredArea [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">MetrCoveredArea</TD></TR></TABLE>> URL="../MetrCoveredArea" margin=0]
+	}
+	Catalogue -> MetrThing [arrowhead=onormal style=solid]
+	Catalogue -> Invis [style=invis]
+	Invis -> "its-regulation_RegulationCategoryCodeList" [style=invis]
+	"its-regulation_RegulationCategoryCodeList" -> MetrCoveredArea [style=invis]
+	"its-regulation_RegulationCategoryCodeList" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">its-regulation:RegulationCategoryCodeList</TD></TR></TABLE>> URL="https://w3id.org/itsdata/regulation/v1/RegulationCategoryCodeList" margin=0]
+	Catalogue -> "its-regulation_RegulationCategoryCodeList" [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">usesRegulationCategoryCodeList</TD></TR><TR><TD ALIGN="CENTER">1..*</TD></TR></TABLE>> arrowhead=normal style=solid]
+	MetrCoveredArea [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD BGCOLOR="lightgray" ALIGN="CENTER">MetrCoveredArea</TD></TR></TABLE>> URL="../MetrCoveredArea" margin=0]
+	Catalogue -> MetrCoveredArea [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD ALIGN="CENTER">subjectArea</TD></TR><TR><TD ALIGN="CENTER">1..*</TD></TR></TABLE>> arrowhead=normal style=solid]
+}

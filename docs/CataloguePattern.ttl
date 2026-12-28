@@ -23,7 +23,7 @@ PREFIX its-location: <https://w3id.org/itsdata/location/v1/>
     dcterms:license                "http://creativecommons.org/licenses/by/4.0/";
     vann:preferredNamespaceUri     "https://w3id.org/itsdata/metr/v1/";
     vann:preferredNamespacePrefix  "its-metr";
-    :draft                         "true";
+    its-core:draft                         "true";
     
     #Provenance metadata
     dcterms:creator                "Kenneth Vaughn";
@@ -33,7 +33,11 @@ PREFIX its-location: <https://w3id.org/itsdata/location/v1/>
     owl:versionIRI                 <https://w3id.org/itsdata/metr/v1/0.0.1-alpha.1> ;
     
     # Imports
-    owl:imports                   :CorePattern .
+    owl:imports                   :CorePattern ;
+    owl:imports                   its-regulation: ;
+    owl:imports                   its-vehicle: ;
+    owl:imports                   its-communications: ;
+    owl:imports                   its-location: .
 
 
 # ================================================
@@ -41,83 +45,75 @@ PREFIX its-location: <https://w3id.org/itsdata/location/v1/>
 # ================================================
 
 :Catalogue a owl:Class;
-    rdf:type        owl:Class;
     rdfs:subClassOf :MetrThing;
     rdfs:subClassOf [
         rdf:type                    owl:Restriction;
-        owl:onProperty              :usesRegulationCodeList;
+        owl:onProperty              :usesRegulationCategoryCodeList;
         owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger;
-        owl:onClass                 its-regulation:RegulationCodeList;
+        owl:onClass                 its-regulation:RegulationCategoryCodeList;
     ] ;
     rdfs:subClassOf [
         rdf:type                    owl:Restriction;
         owl:onProperty              :subjectArea;
         owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger;
-        owl:onClass                 :DefinedArea;
+        owl:onClass                 :MetrCoveredArea;
     ] ;
-    skos:definition "The METR catalogue is used to document the categories of rules that are currently available for identified areas." .
+    skos:definition "The METR catalogue is used to document the categories of rules that are currently available for identified areas." ;
+    skos:note "The usesRegulationCategoryCodeList identifies the official list(s) used by the catalogue to identify the types of regulations supported in an area. In other words, it is a warning that a user system needs to understand the list to be able to understand the types of codes for each supported area. the subjectArea(s) identify specific areas covered by the catalogue and the types of regulations supported in each area - using codes from the usesRegulationCategoryCodeList." .
 
-:DefinedArea a owl:Class;
-    rdf:type owl:Class;
+:MetrCoveredArea a owl:Class;
     rdfs:subClassOf :MetrThing;
     rdfs:subClassOf its-location:AreaFeature;
     rdfs:subClassOf [
         rdf:type                    owl:Restriction;
-        owl:onProperty              :supportedPreAnnouncedRegulation;
-        owl:onClass                 :SupportedRegulationCategory;
+        owl:onProperty              :supportedPreAnnouncedRegulationCategory;
+        owl:allValuesFrom           :MetrSupportedRegulationCategory;
     ] ;
     rdfs:subClassOf [
         rdf:type                    owl:Restriction;
-        owl:onProperty              :supportedEmergentRegulation;
-        owl:onClass                 :SupportedRegulationCategory;
+        owl:onProperty              :supportedEmergentRegulationCategory;
+        owl:allValuesFrom           :MetrSupportedRegulationCategory;
     ] ;
     skos:definition "A geographic area that is covered by the catalogue." .
 
-:SupportedRegulationCategory a owl:Class;
-    rdf:type owl:Class;
+:MetrSupportedRegulationCategory a owl:Class;
     rdfs:subClassOf :MetrThing;
     rdfs:subClassOf [
         rdf:type                    owl:Restriction;
         owl:onProperty              :availableRegulationCategory;
         owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger;
-        owl:onClass                 its-regulation:RegulationCode;
+        owl:onClass                 its-regulation:RegulationCategoryCode;
     ] ;
     rdfs:subClassOf [
         rdf:type                    owl:Restriction;
-        owl:onProperty              :applicableVehicleType;
+        owl:onProperty              :supportedVehicleCategory;
         owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger;
         owl:onClass                 its-vehicle:VehicleTypeCode;
     ] ;
-    rdfs:subClassOf [
-        rdf:type                    owl:Restriction;
-        owl:onProperty              :cyberLocation;
-        owl:onClass                 its-communications:CyberLocation;
-    ] ;
-    skos:definition "One or more regulation categories for which all known regulations of the regulation category are available for the identified area and for the identified vehicle classes." ;
-    skos:note "The supported regulation categories and vehicle categories are a union of the listed values. For example, if the instance indicates A regulation category is a category of regulations that are supported by a METR implementation for the identified area and for the identified vehicle classes." .
+    skos:definition "One or more regulation categories for which all known regulations of the regulation category are available for the identified area and for the identified vehicle classes." .
 
 # ================================================
 #                Object Properties
 # ================================================
 
-:applicableVehicleType
+:supportedVehicleCategory
     rdf:type owl:ObjectProperty;
     rdfs:subPropertyOf :MetrObjectProperty;
-    schema:domainIncludes :SupportedRegulationCategory;
+    schema:domainIncludes :MetrSupportedRegulationCategory;
     schema:rangeIncludes its-vehicle:VehicleTypeCode;
-    skos:definition "A vehicle type for which the all known regulations of the regulation category are available for the identified area." .
+    skos:definition "A vehicle type for which all known regulations of the regulation category are available for the identified area." .
 
 :availableRegulationCategory
     rdf:type owl:ObjectProperty;
     rdfs:subPropertyOf :MetrObjectProperty;
-    schema:domainIncludes :SupportedRegulationCategory;
-    schema:rangeIncludes its-regulation:RegulationCode;
+    schema:domainIncludes :MetrSupportedRegulationCategory;
+    schema:rangeIncludes its-regulation:RegulationCategoryCode;
     skos:definition "A regulation category for which all known regulations of the regulation category are available for the identified area and for the identified vehicle classes." .
 
 :cyberLocation
     rdf:type owl:ObjectProperty;
     rdfs:subPropertyOf :MetrObjectProperty;
-    schema:domainIncludes :SupportedRegulationCategory;
+    schema:domainIncludes :MetrSupportedRegulationCategory;
     schema:rangeIncludes its-communications:CyberLocation;
     skos:definition "A cyber location for which all known emergent regulations of the regulation category are available for the identified area and for the identified vehicle classes." .
 
@@ -125,30 +121,30 @@ PREFIX its-location: <https://w3id.org/itsdata/location/v1/>
     rdf:type owl:ObjectProperty;
     rdfs:subPropertyOf :MetrObjectProperty;
     schema:domainIncludes :Catalogue;
-    schema:rangeIncludes its-location:AreaFeature;
+    schema:rangeIncludes :MetrCoveredArea;
     skos:definition "A geographic area covered by the catalogue.".
 
-:supportedEmergentRegulation
+:supportedEmergentRegulationCategory
     rdf:type owl:ObjectProperty;
     rdfs:subPropertyOf :MetrObjectProperty;
-    schema:domainIncludes :DefinedArea;
-    schema:rangeIncludes :SupportedRegulationCategory;
+    schema:domainIncludes :MetrCoveredArea;
+    schema:rangeIncludes :MetrSupportedRegulationCategory;
     skos:definition "A regulation category for which all known emergent instances of the regulation category for the identified area and for the identified vehicle classes are made available via the indicated cyber location." ;
     skos:note "Emergent regulations are regulations that have been approved and implemented without sufficient time to guarantee that they have been integrated into and distributed through the pre-announced distribution channels. They are typically made available directly to METR user systems (e.g., vehicles) via one or more cyber locations without being integrated into intermediate products (e.g., digital map databases)." .
 
-:supportedPreAnnouncedRegulation
+:supportedPreAnnouncedRegulationCategory
     rdf:type owl:ObjectProperty;
     rdfs:subPropertyOf :MetrObjectProperty;
-    schema:domainIncludes :DefinedArea;
-    schema:rangeIncludes :SupportedRegulationCategory;
+    schema:domainIncludes :MetrCoveredArea;
+    schema:rangeIncludes :MetrSupportedRegulationCategory;
     skos:definition "A regulation category for which all known pre-announced instances of the regulation category are maintained for the identified area and for the identified vehicle classes." ;
     skos:note "Pre-announced regulations are regulations that have been approved with sufficient notice for integration into intermediate products (e.g., digital map databases) and made available to the public within normal, published update cycles." .
 
-:usesRegulationCodeList
+:usesRegulationCategoryCodeList
     rdf:type owl:ObjectProperty;
     rdfs:subPropertyOf :MetrObjectProperty;
     schema:domainIncludes :Catalogue;
-    schema:rangeIncludes its-regulation:RegulationCodeList;
+    schema:rangeIncludes its-regulation:RegulationCategoryCodeList;
     skos:definition "A code list that is used to indicate which categories of regulations are currently available for the identified areas.".
 
 # ================================================
