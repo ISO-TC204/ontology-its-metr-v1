@@ -16,7 +16,7 @@
     dcterms:title "ITS METR Core"@en ;
     skos:definition "Core abstractions for concepts used for the management of electronic traffic regulations (METR)."@en ;
     dcterms:creator "Kenneth Vaughn" ;
-    dcterms:created "Draft" ;
+    dcterms:created "2026-07-22"^^xsd:date ;
     dcterms:modified "2026-07-30"^^xsd:date ;
     dcterms:license "http://creativecommons.org/licenses/by/4.0/" ;
     its-core:draft "true" ;

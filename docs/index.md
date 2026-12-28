@@ -1,5 +1,7 @@
 # ITS Ontology for the Management of Electronic Traffic Regulations (METR)
 
+![Draft for review only](https://isotc204.org/assets/img/draft_for_review.svg)
+
 This ontology defines concepts related to the management of electronic traffic regulations (METR).
 
 **License**: [http://creativecommons.org/licenses/by/4.0/](http://creativecommons.org/licenses/by/4.0/)

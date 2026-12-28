@@ -14,17 +14,17 @@ nav:
   - Catalogue Pattern:
     - Catalogue Pattern Overview: classes/CataloguePattern.md
     - Classes:
-      - Metr Catalogue: classes/MetrCatalogue.md
-      - Metr Defined Area: classes/MetrDefinedArea.md
+      - Catalogue: classes/Catalogue.md
+      - Metr Covered Area: classes/MetrCoveredArea.md
       - Metr Supported Regulation Category: classes/MetrSupportedRegulationCategory.md
     - Properties:
-      - applicableVehicleType: properties/applicableVehicleType.md
       - availableRegulationCategory: properties/availableRegulationCategory.md
       - cyberLocation: properties/cyberLocation.md
       - subjectArea: properties/subjectArea.md
-      - supportedEmergentRegulation: properties/supportedEmergentRegulation.md
-      - supportedPreAnnouncedRegulation: properties/supportedPreAnnouncedRegulation.md
-      - usesRegulationCodeList: properties/usesRegulationCodeList.md
+      - supportedEmergentRegulationCategory: properties/supportedEmergentRegulationCategory.md
+      - supportedPreAnnouncedRegulationCategory: properties/supportedPreAnnouncedRegulationCategory.md
+      - supportedVehicleCategory: properties/supportedVehicleCategory.md
+      - usesRegulationCategoryCodeList: properties/usesRegulationCategoryCodeList.md
   - Core Pattern:
     - Core Pattern Overview: classes/CorePattern.md
     - Classes:

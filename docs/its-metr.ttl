@@ -9,6 +9,7 @@ PREFIX vann: <http://purl.org/vocab/vann/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX cdm1: <https://w3id.org/citydata/part1/v1/>
 PREFIX cdm2: <https://w3id.org/citydata/part2/v1/>
+PREFIX its-core: <https://w3id.org/itsdata/core/v1/>
 PREFIX i72: <https://w3id.org/itsdata/i72/v1/>
 PREFIX schema: <https://schema.org/>
 
@@ -19,7 +20,7 @@ PREFIX schema: <https://schema.org/>
     dcterms:license                "http://creativecommons.org/licenses/by/4.0/";
     vann:preferredNamespaceUri     "https://w3id.org/itsdata/metr/v1/";
     vann:preferredNamespacePrefix  "its-metr";
-    :draft                         "true";
+    its-core:draft                         "true";
     
     #Provenance metadata
     dcterms:creator                "Kenneth Vaughn";
