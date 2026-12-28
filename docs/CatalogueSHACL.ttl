@@ -21,11 +21,12 @@ PREFIX its-communications: <https://w3id.org/itsdata/communications/v1/>
     skos:definition "Validation shapes for METR catalogue concepts."@en ;
     its-core:draft "true" ;
     dcterms:created "2026-07-22"^^xsd:date ;
-    dcterms:modified "2026-07-30"^^xsd:date ;
+    dcterms:modified "2026-12-28"^^xsd:date ;
     vann:preferredNamespacePrefix "its-metr" ;
     vann:preferredNamespaceUri    "https://w3id.org/itsdata/metr/v1/" ;
-    owl:versionInfo "0.0.1-alpha.1" ;
-    owl:versionIRI <https://w3id.org/itsdata/metr/v1/0.0.1-alpha.1> ;
+    owl:versionInfo "0.0.1-alpha.2" ;
+    owl:versionIRI <https://w3id.org/itsdata/metr/v1/0.0.1-alpha.2> ;
+    owl:priorVersion               <https://w3id.org/itsdata/metr/v1/0.0.1-alpha.1> ;
     owl:imports its-core:CoreSHACL .
 
 :CatalogueShape a sh:NodeShape ;

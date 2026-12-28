@@ -17,11 +17,12 @@
     skos:definition "Core abstractions for concepts used for the management of electronic traffic regulations (METR)."@en ;
     dcterms:creator "Kenneth Vaughn" ;
     dcterms:created "2026-07-22"^^xsd:date ;
-    dcterms:modified "2026-07-30"^^xsd:date ;
+    dcterms:modified "2026-12-28"^^xsd:date ;
     dcterms:license "http://creativecommons.org/licenses/by/4.0/" ;
     its-core:draft "true" ;
-    owl:versionInfo "0.0.1-alpha.1" ;
-    owl:versionIRI <https://w3id.org/itsdata/metr/v1/0.0.1-alpha.1> ;
+    owl:versionInfo "0.0.1-alpha.2" ;
+    owl:versionIRI <https://w3id.org/itsdata/metr/v1/0.0.1-alpha.2> ;
+    owl:priorVersion               <https://w3id.org/itsdata/metr/v1/0.0.1-alpha.1> ;
     vann:preferredNamespacePrefix "its-metr" ;
     vann:preferredNamespaceUri "https://w3id.org/itsdata/metr/v1/" ;
     owl:imports its-core: .
