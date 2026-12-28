@@ -1,0 +1,71 @@
+# =====================================================
+# ReqView Annotations
+# =====================================================
+
+@prefix : <https://w3id.org/itsdata/metr/v1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix its-core: <https://w3id.org/itsdata/core/v1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+		
+:ReqView a owl:Ontology;
+    # Ontology metadata
+    dcterms:title                  "ReqView annotations for the ITS-METR ontology.";
+    skos:definition                "This ontology defines the identifiers used by ReqView to manage traceability and use of ontology concepts within ITS.";
+    dcterms:license                "http://creativecommons.org/licenses/by/4.0/";
+    dcterms:modified               "2026-11-23T20:17:44"^^xsd:dateTime .
+
+
+# MetrThing
+:MetrThing a owl:Class ;
+    its-core:reqviewId "its-metr-1" .
+
+# MetrSupportedRegulationCategory
+:MetrSupportedRegulationCategory a owl:Class ;
+    its-core:reqviewId "its-metr-2" .
+
+# MetrCoveredArea
+:MetrCoveredArea a owl:Class ;
+    its-core:reqviewId "its-metr-3" .
+
+# Catalogue
+:Catalogue a owl:Class ;
+    its-core:reqviewId "its-metr-4" .
+
+# supportedVehicleCategory
+:supportedVehicleCategory a owl:ObjectProperty ;
+    its-core:reqviewId "its-metr-5" .
+
+# availableRegulationCategory
+:availableRegulationCategory a owl:ObjectProperty ;
+    its-core:reqviewId "its-metr-6" .
+
+# cyberLocation
+:cyberLocation a owl:ObjectProperty ;
+    its-core:reqviewId "its-metr-7" .
+
+# subjectArea
+:subjectArea a owl:ObjectProperty ;
+    its-core:reqviewId "its-metr-8" .
+
+# supportedEmergentRegulationCategory
+:supportedEmergentRegulationCategory a owl:ObjectProperty ;
+    its-core:reqviewId "its-metr-9" .
+
+# supportedPreAnnouncedRegulationCategory
+:supportedPreAnnouncedRegulationCategory a owl:ObjectProperty ;
+    its-core:reqviewId "its-metr-10" .
+
+# usesRegulationCategoryCodeList
+:usesRegulationCategoryCodeList a owl:ObjectProperty ;
+    its-core:reqviewId "its-metr-11" .
+
+# MetrObjectProperty
+:MetrObjectProperty a owl:ObjectProperty ;
+    its-core:reqviewId "its-metr-12" .
+
+# MetrDataProperty
+:MetrDataProperty a owl:DatatypeProperty ;
+    its-core:reqviewId "its-metr-13" .
+
